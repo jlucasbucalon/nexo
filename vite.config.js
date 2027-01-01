@@ -25,7 +25,15 @@ function copyRuntimeFiles() {
 
       const clientDir = path.resolve(__dirname, 'client')
       for (const entry of fs.readdirSync(clientDir)) {
-        if (entry.startsWith('@')) copy(`client/${entry}`, entry)
+        if (!entry.startsWith('@')) continue
+        copy(`client/${entry}`, entry)
+        // A Vercel serve o sistema de arquivos antes dos rewrites: sem um
+        // index.html dentro de /@usuario, a rota devolve o index.json.
+        // Copiar o template do cliente faz /@usuario abrir o perfil.
+        const template = path.resolve(dist, 'client/index.html')
+        if (fs.existsSync(template)) {
+          fs.copyFileSync(template, path.resolve(dist, entry, 'index.html'))
+        }
       }
 
       copy('client/pages', 'client/pages')
