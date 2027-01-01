@@ -1,0 +1,49 @@
+/* ==================================================
+   WELCOME
+   ================================================== */
+
+.user-welcome {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 32px;
+}
+
+.user-welcome__content {
+  width: 100%;
+  max-width: 520px;
+
+  text-align: center;
+}
+
+.user-welcome__title {
+  margin: 0;
+
+  color: #111111;
+
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.user-welcome__description {
+  margin: 12px 0 0;
+
+  color: #777777;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.user-welcome__actions {
+  display: flex;
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 26px;
+}

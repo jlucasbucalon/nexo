@@ -1,0 +1,216 @@
+/* ==================================================
+   BACKGROUND TEMPLATE SELECTOR
+   ================================================== */
+
+.nexo-dashboard-appearance-background {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.nexo-dashboard-section-header h1 {
+  color: #20212b;
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.04em;
+}
+
+.nexo-dashboard-section-header p {
+  margin-top: 8px;
+  color: #70717d;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.nexo-background-section,
+.nexo-background-customization {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #e8e8ee;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.nexo-background-section-header,
+.nexo-background-settings-header {
+  margin-bottom: 18px;
+}
+
+.nexo-background-section-header h2,
+.nexo-background-settings-header h3 {
+  color: #20212b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.nexo-background-section-header p,
+.nexo-background-settings-header p {
+  margin-top: 6px;
+  color: #70717d;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.nexo-background-styles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 14px;
+}
+
+.nexo-background-style-card {
+  min-width: 0;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid #e5e5eb;
+  border-radius: 13px;
+  background: #fff;
+  color: #252630;
+  text-align: left;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.nexo-background-style-card:hover {
+  border-color: #b7adff;
+  transform: translateY(-2px);
+}
+
+.nexo-background-style-card.is-selected {
+  border-color: #7564f5;
+  box-shadow: 0 0 0 2px rgb(117 100 245 / 14%);
+}
+
+.nexo-background-style-preview {
+  position: relative;
+  height: 112px;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 28%), transparent 58%),
+    var(--preview-color, #fff);
+}
+
+.nexo-background-style-preview[data-background-preview='background-map'] {
+  background:
+    radial-gradient(ellipse at 18% 24%, rgb(117 76 35 / 17%), transparent 42%),
+    radial-gradient(ellipse at 78% 68%, rgb(105 66 28 / 14%), transparent 40%),
+    repeating-linear-gradient(0deg, rgb(90 55 25 / 5%) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 13%) 0 1px, transparent 1px 6px),
+    var(--preview-color, #eacb9a);
+}
+
+.nexo-background-style-content {
+  min-height: 58px;
+  padding: 12px 6px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nexo-background-style-content strong {
+  font-size: 13px;
+}
+
+.nexo-background-style-content > span {
+  color: #70717d;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.nexo-background-style-selected {
+  min-height: 18px;
+  padding: 0 6px 4px;
+  display: block;
+  color: #7564f5;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nexo-background-style-card:not(.is-selected)
+  .nexo-background-style-selected {
+  color: #777986;
+}
+
+.nexo-background-color-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 18px;
+}
+
+.nexo-background-color-field label {
+  margin-bottom: 8px;
+  display: block;
+  color: #3a3b46;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nexo-background-color-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nexo-background-color-control input[type='color'] {
+  width: 48px;
+  height: 42px;
+  padding: 4px;
+  flex: 0 0 48px;
+  border: 1px solid #dedee6;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.nexo-background-color-control input[type='text'] {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dedee6;
+  border-radius: 8px;
+  color: #272832;
+  font-size: 13px;
+}
+
+.nexo-background-color-control input[aria-invalid='true'] {
+  border-color: #c62828;
+}
+
+.nexo-background-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.nexo-background-status {
+  color: #535563;
+  font-size: 13px;
+}
+
+.nexo-background-models-empty {
+  grid-column: 1 / -1;
+  padding: 24px;
+  border: 1px dashed #d8d8e1;
+  border-radius: 12px;
+  color: #70717d;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .nexo-background-styles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .nexo-background-style-preview {
+    height: 88px;
+  }
+}
+
+@media (max-width: 360px) {
+  .nexo-background-styles {
+    grid-template-columns: 1fr;
+  }
+}

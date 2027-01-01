@@ -1,0 +1,10 @@
+[
+  {
+    "id": "user-1789683910952-c7u1ipes",
+    "username": "jlucasbucalon",
+    "name": "JOAO LUCAS BUCALON",
+    "email": "jlucasbucalon@gmail.com",
+    "passwordHash": "pbkdf2$sha512$310000$e517b425fd52efb141e680e4d170a7df$f974bbcad740dc4752be5b315e55f2b3e6218bce68703c60b76a6f06f9cc480640b0021f1e463dc24b7020aa31c6ec64866ce7253d5e097f33c1b5576176d8ff",
+    "createdAt": "2026-09-17T22:25:10.952Z"
+  }
+]

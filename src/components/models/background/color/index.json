@@ -1,0 +1,12 @@
+{
+  "title": "Cor de Fundo",
+
+  "appearance": {
+    "light": {
+      "--bg-color": ""
+    },
+    "dark": {
+      "--bg-color": ""
+    }
+  }
+}

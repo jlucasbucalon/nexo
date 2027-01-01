@@ -1,0 +1,7 @@
+Configurar Vite multi-page (vite.config.js com 4 inputs)
+Integrar Vite middleware mode ao Express + scripts package.json
+Compressão gzip + cache headers no Express
+Unificar 3 observers + eliminar resourceExists
+Limpeza runtime: console.log, applyAssets, MutationObserver
+Ajustar fetches de cache (remover no-store)
+Instalar deps e validar build/dev

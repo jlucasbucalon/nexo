@@ -1,0 +1,12 @@
+{
+  "title": "Mapa do Maroto",
+  "description": "Uma textura cartográfica com cores ajustáveis para cada tema.",
+  "appearance": {
+    "light": {
+      "--bg-color": "#eacb9a"
+    },
+    "dark": {
+      "--bg-color": "#1e1e1e"
+    }
+  }
+}

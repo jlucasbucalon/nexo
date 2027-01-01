@@ -1,0 +1,209 @@
+/* ==================================================
+   RESPONSIVE
+   ================================================== */
+
+/* ==================================================
+   TABLET / SMALL DESKTOP
+   ================================================== */
+
+@media (max-width: 1100px) {
+  .user-dashboard__main {
+    padding: 36px;
+  }
+
+  .user-dashboard__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .user-appearance__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==================================================
+   MOBILE DASHBOARD
+   ================================================== */
+
+@media (max-width: 800px) {
+  .user-dashboard__sidebar {
+    width: 240px;
+
+    transform: translateX(-100%);
+
+    transition: transform 180ms ease;
+
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .user-dashboard__sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  /* --------------------------------------------------
+     MOBILE HEADER
+     -------------------------------------------------- */
+
+  .user-dashboard__mobile-header {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 80;
+
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 18px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  /* --------------------------------------------------
+     MAIN
+     -------------------------------------------------- */
+
+  .user-dashboard__main {
+    width: 100%;
+
+    margin-left: 0;
+
+    padding: 90px 28px 36px;
+  }
+
+  /* --------------------------------------------------
+     MOBILE OVERLAY
+     -------------------------------------------------- */
+
+  .user-dashboard__mobile-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 90;
+
+    display: block;
+
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  .user-dashboard__sidebar:not(.is-open)
+    + .user-dashboard__mobile-overlay {
+    display: none;
+  }
+}
+
+/* ==================================================
+   MOBILE
+   ================================================== */
+
+@media (max-width: 600px) {
+  .user-dashboard__main {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* --------------------------------------------------
+     DASHBOARD GRID
+     -------------------------------------------------- */
+
+  .user-dashboard__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* --------------------------------------------------
+     APPEARANCE
+     -------------------------------------------------- */
+
+  .user-appearance__grid,
+  .user-appearance__themes {
+    grid-template-columns: 1fr;
+  }
+
+  /* --------------------------------------------------
+     FORMS
+     -------------------------------------------------- */
+
+  .user-form__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* --------------------------------------------------
+     LINKS
+     -------------------------------------------------- */
+
+  .user-links__item {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .user-links__item-actions {
+    width: 100%;
+  }
+
+  /* --------------------------------------------------
+     AUTH / WELCOME
+     -------------------------------------------------- */
+
+  .user-welcome,
+  .user-auth,
+  .user-created {
+    padding: 20px;
+  }
+
+  .user-auth__card {
+    padding: 22px;
+  }
+}
+
+/* ==================================================
+   VERY SMALL SCREENS
+   ================================================== */
+
+@media (max-width: 420px) {
+  .user-dashboard__main {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  /* --------------------------------------------------
+     MOBILE HEADER
+     -------------------------------------------------- */
+
+  .user-dashboard__mobile-header {
+    padding: 0 12px;
+  }
+
+  /* --------------------------------------------------
+     DASHBOARD HEADING
+     -------------------------------------------------- */
+
+  .user-dashboard__heading-title {
+    font-size: 22px;
+  }
+
+  /* --------------------------------------------------
+     PANELS
+     -------------------------------------------------- */
+
+  .user-panel__header,
+  .user-panel__body {
+    padding: 18px;
+  }
+
+  /* --------------------------------------------------
+     WELCOME
+     -------------------------------------------------- */
+
+  .user-welcome__title {
+    font-size: 27px;
+  }
+}

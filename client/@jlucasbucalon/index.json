@@ -1,0 +1,258 @@
+{
+  "meta": {
+    "title": "JOAO LUCAS BUCALON",
+    "description": "sou lindo",
+    "fiveicon": "",
+    "image": "",
+    "og": {
+      "type": "website",
+      "url": ""
+    },
+    "twitter": {
+      "card": "summary_large_image"
+    }
+  },
+  "config": {
+    "pageInit": "/home"
+  },
+  "animations": {
+    "scroll": {
+      "enabled": true,
+      "mode": "smooth",
+      "custom": {
+        "ease": 0.4,
+        "stepMin": 1,
+        "stepMax": 60
+      }
+    },
+    "fade": {
+      "enabled": true,
+      "duration": 300,
+      "useTranslate": true,
+      "translateValue": "5px"
+    }
+  },
+  "assets": {
+    "images": {
+      "imagem": {
+        "src": "asset-747e6c236c0e9e4ca56ec4f7dca76b7a.png",
+        "mime": "image/png",
+        "type": "image",
+        "size": 18336
+      }
+    },
+    "icons": {
+      "home": {
+        "src": "home.svg",
+        "mime": "image/svg+xml",
+        "type": "icon",
+        "mode": "color",
+        "size": 28847
+      },
+      "home2": {
+        "src": "home2.svg",
+        "mime": "image/svg+xml",
+        "type": "icon",
+        "size": 22115
+      },
+      "book": {
+        "src": "book.svg",
+        "mime": "image/svg+xml",
+        "type": "icon",
+        "mode": "color",
+        "size": 59631
+      },
+      "game": {
+        "src": "game.svg",
+        "mime": "image/svg+xml",
+        "type": "icon",
+        "mode": "color",
+        "size": 52267
+      },
+      "lousa": {
+        "src": "lousa.svg",
+        "mime": "image/svg+xml",
+        "type": "icon",
+        "mode": "color",
+        "size": 28463
+      },
+      "perfil": {
+        "src": "perfil.svg",
+        "mime": "image/svg+xml",
+        "type": "icon",
+        "mode": "color",
+        "size": 60727
+      },
+      "tenda": {
+        "src": "tenda.svg",
+        "mime": "image/svg+xml",
+        "type": "icon",
+        "mode": "color",
+        "size": 30915
+      }
+    },
+    "media": {}
+  },
+  "models": {
+    "effect": {
+      "component": "effect-marauders"
+    },
+    "background": {
+      "component": "background-map",
+      "appearance": {
+        "light": {
+          "--bg-color": "#eacb9a"
+        },
+        "dark": {
+          "--bg-color": "#1e1e1e"
+        }
+      }
+    }
+  },
+  "loading": {
+    "component": "spinner"
+  },
+  "profile": {
+    "component": "Hero",
+    "props": {
+      "name": "JOAO LUCAS BUCALON",
+      "username": "@jlucasbucalon",
+      "description": "sou lindo"
+    },
+    "appearance": {
+      "light": {},
+      "dark": {}
+    },
+    "name": "JOAO LUCAS BUCALON",
+    "username": "@jlucasbucalon",
+    "description": "",
+    "image": ""
+  },
+  "title": {
+    "component": "Title",
+    "props": {
+      "nameTitle": "JOAO LUCAS BUCALON",
+      "userTitle": "@jlucasbucalon"
+    },
+    "appearance": {
+      "light": {},
+      "dark": {}
+    }
+  },
+  "navbar": {
+    "component": "Navbar",
+    "props": {
+      "effect": "effect-ripple",
+      "scroll": "return",
+      "mobile": {
+        "openMenu": "menu",
+        "closeMenu": "delete"
+      },
+      "items": [
+        {
+          "type": "link",
+          "href": "#/home",
+          "tooltip": "Inicio",
+          "icon": {
+            "light": "home",
+            "dark": "home2"
+          },
+          "navigation": "page",
+          "position": 1,
+          "components": []
+        },
+        {
+          "type": "link",
+          "href": "#/about",
+          "tooltip": "Sobre",
+          "icon": {
+            "light": "perfil",
+            "dark": "perfil2"
+          },
+          "navigation": "page",
+          "position": 2
+        },
+        {
+          "type": "link",
+          "href": "#/trabalhos",
+          "tooltip": "Universo",
+          "icon": {
+            "light": "book",
+            "dark": "book2"
+          },
+          "navigation": "page",
+          "position": 3
+        },
+        {
+          "type": "theme",
+          "style": "button-theme",
+          "iconSun": "sun",
+          "iconMoon": "moon",
+          "tooltip": "Trocar de Tema",
+          "position": 4
+        },
+        {
+          "type": "link",
+          "href": "#/hobbies",
+          "tooltip": "Tenda",
+          "icon": {
+            "light": "tenda",
+            "dark": "tenda2"
+          },
+          "navigation": "page",
+          "position": 5
+        },
+        {
+          "type": "link",
+          "href": "#/galeria",
+          "tooltip": "Mural",
+          "icon": {
+            "light": "lousa",
+            "dark": "lousa2"
+          },
+          "navigation": "page",
+          "position": 6
+        },
+        {
+          "type": "link",
+          "href": "#/galeria",
+          "tooltip": "Mural",
+          "icon": {
+            "light": "game",
+            "dark": "game2"
+          },
+          "navigation": "page",
+          "position": 7
+        }
+      ]
+    },
+    "appearance": {
+      "light": {},
+      "dark": {}
+    }
+  },
+  "footer": {
+    "component": "Footer",
+    "props": {
+      "items": [],
+      "copy": []
+    },
+    "appearance": {
+      "light": {},
+      "dark": {}
+    }
+  },
+  "links": [],
+  "header": {
+    "style": "default",
+    "settings": {}
+  },
+  "menu": {
+    "style": "default",
+    "settings": {}
+  },
+  "home": {
+    "style": "default",
+    "settings": {}
+  }
+}

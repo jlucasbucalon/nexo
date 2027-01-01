@@ -1,0 +1,76 @@
+/* ==================================================
+   AUTH
+   REGISTER / LOGIN
+   ================================================== */
+
+.user-auth {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 32px;
+}
+
+.user-auth__card {
+  width: 100%;
+  max-width: 460px;
+
+  padding: 30px;
+
+  background: #ffffff;
+
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+}
+
+.user-auth__header {
+  margin-bottom: 24px;
+}
+
+.user-auth__title {
+  margin: 0;
+
+  color: #222222;
+
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.user-auth__description {
+  margin: 8px 0 0;
+
+  color: #777777;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ==================================================
+   CREATED
+   ================================================== */
+
+.user-created {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 32px;
+}
+
+.user-created__card {
+  width: 100%;
+  max-width: 520px;
+
+  padding: 30px;
+
+  background: #ffffff;
+
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+}

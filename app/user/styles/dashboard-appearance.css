@@ -1,0 +1,111 @@
+/* ==================================================
+   DASHBOARD APPEARANCE
+   ================================================== */
+
+.user-appearance {
+  width: 100%;
+}
+
+/* ==================================================
+   APPEARANCE GRID
+   ================================================== */
+
+.user-appearance__grid {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+/* ==================================================
+   APPEARANCE CARD
+   ================================================== */
+
+.user-appearance__card {
+  width: 100%;
+  min-height: 150px;
+
+  padding: 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #e4e4e4;
+  border-radius: 10px;
+}
+
+.user-appearance__card-title {
+  color: #333333;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.user-appearance__card-description {
+  margin-top: 6px;
+
+  color: #888888;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ==================================================
+   THEME / STYLE CARDS
+   ================================================== */
+
+.user-appearance__themes {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.user-appearance__theme {
+  min-height: 100px;
+
+  padding: 12px;
+
+  background: #ffffff;
+
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+}
+
+.user-appearance__theme.is-selected {
+  border-color: #999999;
+}
+
+/* ==================================================
+   APPEARANCE PREVIEW
+   ================================================== */
+
+.user-appearance__preview {
+  width: 100%;
+  min-height: 280px;
+
+  background: #f7f7f7;
+
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+
+  overflow: hidden;
+}
+
+/* ==================================================
+   ANIMATIONS
+   ================================================== */
+
+.user-appearance__animations {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+}

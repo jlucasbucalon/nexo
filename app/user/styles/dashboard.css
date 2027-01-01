@@ -1,0 +1,275 @@
+/* ==================================================
+   DASHBOARD
+   ================================================== */
+
+.user-dashboard {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ==================================================
+   SIDEBAR
+   ================================================== */
+
+.user-dashboard__sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  z-index: 100;
+
+  width: 250px;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 0;
+
+  background: #ffffff;
+
+  border-right: 1px solid #e4e4e4;
+}
+
+/* ==================================================
+   BRAND
+   ================================================== */
+
+.user-dashboard__brand {
+  height: 72px;
+  flex: 0 0 72px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 0 22px;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.user-dashboard__brand-name {
+  color: #111111;
+
+  font-size: 18px;
+  font-weight: 800;
+
+  letter-spacing: -0.03em;
+}
+
+/* ==================================================
+   PROFILE
+   ================================================== */
+
+.user-dashboard__profile {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 20px;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.user-dashboard__profile-avatar {
+  width: 36px;
+  height: 36px;
+
+  flex: 0 0 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border-radius: 50%;
+
+  background: #eeeeee;
+
+  color: #555555;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.user-dashboard__profile-avatar img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+.user-dashboard__profile-info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.user-dashboard__profile-name,
+.user-dashboard__profile-username {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-dashboard__profile-name {
+  color: #222222;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.user-dashboard__profile-username {
+  color: #888888;
+
+  font-size: 11px;
+}
+
+/* ==================================================
+   SIDEBAR FOOTER
+   ================================================== */
+
+.user-dashboard__sidebar-footer {
+  margin-top: auto;
+
+  padding: 12px;
+
+  border-top: 1px solid #eeeeee;
+}
+
+.user-dashboard__public-link,
+.user-dashboard__logout {
+  width: 100%;
+  min-height: 40px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 0 12px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-decoration: none;
+}
+
+.user-dashboard__public-link {
+  color: #555555;
+}
+
+.user-dashboard__public-link:hover {
+  background: #f5f5f5;
+
+  color: #222222;
+}
+
+.user-dashboard__logout {
+  margin-top: 3px;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #777777;
+
+  text-align: left;
+}
+
+.user-dashboard__logout:hover {
+  background: #f5f5f5;
+
+  color: #222222;
+}
+
+/* ==================================================
+   MAIN
+   ================================================== */
+
+.user-dashboard__main {
+  width: calc(100% - 250px);
+
+  min-height: 100vh;
+
+  margin-left: 250px;
+
+  padding: 48px;
+}
+
+.user-dashboard__content {
+  width: 100%;
+  max-width: 1040px;
+
+  margin: 0 auto;
+}
+
+/* ==================================================
+   MOBILE HEADER
+   ================================================== */
+
+.user-dashboard__mobile-header {
+  display: none;
+}
+
+.user-dashboard__mobile-menu {
+  width: 38px;
+  height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #333333;
+}
+
+.user-dashboard__mobile-title {
+  color: #111111;
+
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.user-dashboard__mobile-public {
+  min-height: 36px;
+
+  padding: 0 10px;
+
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #444444;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ==================================================
+   MOBILE OVERLAY
+   ================================================== */
+
+.user-dashboard__mobile-overlay {
+  display: none;
+}

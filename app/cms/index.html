@@ -1,0 +1,160 @@
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <!-- ================================================== -->
+    <!-- META -->
+    <!-- ================================================== -->
+
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta name="theme-color" content="#111111" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- ================================================== -->
+    <!-- TITLE -->
+    <!-- ================================================== -->
+
+    <title>Nexo CMS</title>
+
+    <!-- ================================================== -->
+    <!-- STYLES -->
+    <!-- ================================================== -->
+
+    <link rel="stylesheet" href="/app/cms/style.css" />
+  </head>
+
+  <body>
+    <!-- ================================================== -->
+    <!-- APPLICATION -->
+    <!-- ================================================== -->
+
+    <div id="app">
+      <!-- ================================================== -->
+      <!-- HEADER -->
+      <!-- ================================================== -->
+
+      <header id="cms-header" class="cms-header">
+        <div class="cms-header__brand">
+          <span class="cms-header__logo"> Nexo </span>
+
+          <span class="cms-header__label"> CMS </span>
+        </div>
+      </header>
+
+      <!-- ================================================== -->
+      <!-- LAYOUT -->
+      <!-- ================================================== -->
+
+      <div class="cms-layout">
+        <!-- ================================================== -->
+        <!-- SIDEBAR -->
+        <!-- ================================================== -->
+
+        <aside id="cms-sidebar" class="cms-sidebar">
+          <nav
+            class="cms-navigation"
+            aria-label="Navegação do CMS"
+          >
+            <button
+              type="button"
+              class="cms-navigation__item is-active"
+              data-view="dashboard"
+            >
+              Dashboard
+            </button>
+
+            <button
+              type="button"
+              class="cms-navigation__item"
+              data-view="profiles"
+            >
+              Perfis
+            </button>
+
+            <button
+              type="button"
+              class="cms-navigation__item"
+              data-view="config"
+            >
+              Configuração
+            </button>
+
+            <button
+              type="button"
+              class="cms-navigation__item"
+              data-view="pages"
+            >
+              Páginas
+            </button>
+
+            <button
+              type="button"
+              class="cms-navigation__item"
+              data-view="models"
+            >
+              Modelos
+            </button>
+
+            <button
+              type="button"
+              class="cms-navigation__item"
+              data-view="images"
+            >
+              Imagens
+            </button>
+
+            <button
+              type="button"
+              class="cms-navigation__item"
+              data-view="icons"
+            >
+              Ícones
+            </button>
+
+            <button
+              type="button"
+              class="cms-navigation__item"
+              data-view="media"
+            >
+              Mídias
+            </button>
+          </nav>
+        </aside>
+
+        <!-- ================================================== -->
+        <!-- MAIN -->
+        <!-- ================================================== -->
+
+        <main id="cms-main" class="cms-main">
+          <section id="cms-view" class="cms-view">
+            <div class="cms-view__header">
+              <h1
+                id="cms-view-title"
+                class="cms-view__title"
+              >
+                Dashboard
+              </h1>
+            </div>
+
+            <div
+              id="cms-view-content"
+              class="cms-view__content"
+            ></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- SCRIPT -->
+    <!-- ================================================== -->
+
+    <script type="module" src="/app/cms/main.js"></script>
+  </body>
+</html>

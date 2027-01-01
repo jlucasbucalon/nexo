@@ -1,0 +1,128 @@
+/* ==================================================
+   FORMS
+   ================================================== */
+
+.user-form {
+  width: 100%;
+}
+
+.user-form__fields {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+.user-form__actions {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 22px;
+}
+
+.user-field {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.user-field__label {
+  color: #333333;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.user-field__input,
+.user-field__textarea,
+.user-field__select {
+  width: 100%;
+  min-height: 42px;
+
+  padding: 0 12px;
+
+  background: #ffffff;
+
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+
+  color: #222222;
+
+  font-size: 13px;
+
+  outline: none;
+
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.user-field__textarea {
+  min-height: 110px;
+
+  padding-top: 11px;
+  padding-bottom: 11px;
+
+  resize: vertical;
+}
+
+.user-field__input:focus,
+.user-field__textarea:focus,
+.user-field__select:focus {
+  border-color: #999999;
+
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.04);
+}
+
+.user-field__hint {
+  color: #888888;
+
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.user-username-field {
+  display: flex;
+  align-items: stretch;
+}
+
+.user-username-field__prefix {
+  min-height: 42px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 10px;
+
+  background: #f5f5f5;
+
+  border: 1px solid #dddddd;
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+
+  color: #777777;
+
+  font-size: 13px;
+}
+
+.user-username-field .user-field__input {
+  border-radius: 0 8px 8px 0;
+}
+
+.user-form__error {
+  margin-top: 10px;
+
+  color: #666666;
+
+  font-size: 12px;
+  line-height: 1.5;
+}

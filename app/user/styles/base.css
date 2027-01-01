@@ -1,0 +1,32 @@
+/* ==================================================
+   BASE
+   ================================================== */
+
+body {
+  background: #f7f7f7;
+  color: #222222;
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.user-app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.user-screen {
+  width: 100%;
+  min-height: 100vh;
+}

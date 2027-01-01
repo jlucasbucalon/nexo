@@ -1,0 +1,80 @@
+/* ==================================================
+   DASHBOARD LINKS
+   ================================================== */
+
+.user-links {
+  width: 100%;
+}
+
+/* ==================================================
+   LINKS LIST
+   ================================================== */
+
+.user-links__list {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+/* ==================================================
+   LINK ITEM
+   ================================================== */
+
+.user-links__item {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px;
+
+  background: #ffffff;
+
+  border: 1px solid #e4e4e4;
+  border-radius: 10px;
+}
+
+.user-links__item-content {
+  min-width: 0;
+
+  flex: 1;
+}
+
+.user-links__item-title,
+.user-links__item-url {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-links__item-title {
+  color: #333333;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.user-links__item-url {
+  margin-top: 4px;
+
+  color: #888888;
+
+  font-size: 11px;
+}
+
+/* ==================================================
+   LINK ACTIONS
+   ================================================== */
+
+.user-links__item-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
