@@ -287,11 +287,16 @@ export function setSessionCookie(res, sessionId) {
     throw new Error('O ID da sessão é obrigatório.')
   }
 
+  // Em produção o front (Vercel) e o back (Render) são
+  // cross-site: o cookie precisa de SameSite=None +
+  // Secure para acompanhar as chamadas da API.
+  const production = process.env.NODE_ENV === 'production'
+
   const cookie = [
     `nexo_session=${sessionId}`,
     'HttpOnly',
     'Path=/',
-    'SameSite=Lax',
+    production ? 'SameSite=None' : 'SameSite=Lax',
     `Max-Age=${Math.floor(SESSION_TTL / 1000)}`,
   ].join('; ')
 
@@ -314,7 +319,9 @@ export function clearSessionCookie(res) {
       'nexo_session=',
       'HttpOnly',
       'Path=/',
-      'SameSite=Lax',
+      process.env.NODE_ENV === 'production'
+        ? 'SameSite=None'
+        : 'SameSite=Lax',
       'Max-Age=0',
       ...(process.env.NODE_ENV === 'production'
         ? ['Secure']

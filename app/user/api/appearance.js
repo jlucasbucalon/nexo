@@ -7,9 +7,11 @@
 // REQUEST HELPER
 // ==================================================
 
+import { apiUrl, API_CREDENTIALS } from './base.js'
+
 async function request(url, options = {}) {
-  const response = await fetch(url, {
-    credentials: 'same-origin',
+  const response = await fetch(apiUrl(url), {
+    credentials: API_CREDENTIALS,
     ...options,
     headers: {
       'Content-Type': 'application/json',

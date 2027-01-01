@@ -7,6 +7,8 @@
 // IMPORTS
 // ==================================================
 
+import { apiUrl, API_CREDENTIALS } from '../../api/base.js'
+
 import { setHtml } from '../../utils/dom.js'
 
 import { escapeHtml } from '../../utils/html.js'
@@ -162,10 +164,10 @@ function normalizeBackgroundModel(background) {
 
 async function loadBackgroundModels() {
   const response = await fetch(
-    '/api/user/models?category=background',
+    apiUrl('/api/user/models?category=background'),
     {
       method: 'GET',
-      credentials: 'same-origin',
+      credentials: API_CREDENTIALS,
       headers: {
         Accept: 'application/json',
       },

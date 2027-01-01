@@ -7,6 +7,8 @@
 // REQUEST
 // ==================================================
 
+import { apiUrl, API_CREDENTIALS } from './base.js'
+
 async function request(url, options = {}) {
   const isFormData =
     typeof FormData !== 'undefined' &&
@@ -20,8 +22,8 @@ async function request(url, options = {}) {
     headers['Content-Type'] = 'application/json'
   }
 
-  const response = await fetch(url, {
-    credentials: 'same-origin',
+  const response = await fetch(apiUrl(url), {
+    credentials: API_CREDENTIALS,
     ...options,
     headers,
   })

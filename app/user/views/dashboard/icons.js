@@ -12,6 +12,8 @@
 //
 // ==================================================
 
+import { apiUrl, API_CREDENTIALS } from '../../api/base.js'
+
 import { escapeHtml } from '../../utils/html.js'
 
 // ==================================================
@@ -49,8 +51,8 @@ const state = {
 // ==================================================
 
 async function request(url, options = {}) {
-  const response = await fetch(url, {
-    credentials: 'same-origin',
+  const response = await fetch(apiUrl(url), {
+    credentials: API_CREDENTIALS,
     ...options,
   })
 

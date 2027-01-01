@@ -24,7 +24,25 @@ formato: página inicial de links e abas de conteúdo em cards.
 - [Vite](https://vite.dev) como ferramenta de build e desenvolvimento
   (multi-page, middleware no Express em dev)
 - Node.js + Express como servidor (pseudo-SSR, APIs de autenticação e CMS)
-- Deploy na Vercel a partir do build do Vite (`dist/`)
+- Deploy separado: **front na Vercel, back na Render** (ver abaixo)
+
+## Onde roda (front x back)
+
+- **Front (Vercel)** — https://nexo-snowy-rho.vercel.app — publica o build
+  do Vite (`dist/`): páginas, login, painel e CMS. É o endereço que o
+  usuário acessa.
+- **Back (Render)** — https://nexo-uehg.onrender.com — roda o servidor
+  Express completo (`npm start`): APIs de autenticação/CMS e o cookie de
+  sessão. Fica escondido atrás do front.
+
+A ligação: quando a página está fora do back (Vercel ou domínio próprio),
+as chamadas `/api/...` vão para o endereço da Render (ver
+`app/user/api/base.js`); servida pelo próprio back ou localmente, continuam
+relativas. O servidor libera CORS com credenciais para os aliases
+`nexo*.vercel.app` e localhost (origens extras em `FRONTEND_ORIGINS`), e em
+produção o cookie de sessão usa `SameSite=None; Secure` para funcionar
+cross-site. Localmente nada muda: `npm run dev`/`npm start` servem tudo na
+mesma origem.
 
 ## Como rodar
 

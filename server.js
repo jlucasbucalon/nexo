@@ -75,6 +75,59 @@ app.use((req, res, next) => {
 })
 
 // --------------------------------------------------
+// CORS (front na Vercel -> back na Render)
+// --------------------------------------------------
+//
+// O front público roda na Vercel e chama esta API
+// cross-site, com o cookie de sessão. Só origens do
+// projeto Nexo (aliases *.vercel.app), localhost de
+// desenvolvimento e origens extras listadas em
+// FRONTEND_ORIGINS (separadas por vírgula) são aceitas.
+
+const extraFrontendOrigins = (process.env.FRONTEND_ORIGINS || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+
+function isAllowedFrontendOrigin(origin) {
+  if (!origin) return false
+  if (extraFrontendOrigins.includes(origin)) return true
+  if (/^https:\/\/nexo[a-z0-9-]*\.vercel\.app$/.test(origin)) {
+    return true
+  }
+  return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+}
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin
+
+  if (isAllowedFrontendOrigin(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin)
+    res.setHeader('Access-Control-Allow-Credentials', 'true')
+    res.setHeader('Vary', 'Origin')
+  }
+
+  if (req.method === 'OPTIONS') {
+    if (isAllowedFrontendOrigin(origin)) {
+      res.setHeader(
+        'Access-Control-Allow-Methods',
+        'GET, POST, PUT, PATCH, DELETE, OPTIONS'
+      )
+      res.setHeader(
+        'Access-Control-Allow-Headers',
+        req.headers['access-control-request-headers'] ||
+          'Content-Type'
+      )
+      res.setHeader('Access-Control-Max-Age', '86400')
+    }
+    res.status(204).end()
+    return
+  }
+
+  next()
+})
+
+// --------------------------------------------------
 // JSON
 // --------------------------------------------------
 

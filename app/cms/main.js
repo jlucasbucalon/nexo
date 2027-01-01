@@ -4,6 +4,8 @@
 // --------------------------------------------------
 //
 
+import { apiUrl, API_CREDENTIALS } from '../user/api/base.js'
+
 const state = {
   profiles: [],
 
@@ -89,7 +91,9 @@ const views = {
 //
 
 async function fetchProfiles() {
-  const response = await fetch('/api/cms/clients')
+  const response = await fetch(apiUrl('/api/cms/clients'), {
+    credentials: API_CREDENTIALS,
+  })
 
   let data
 
