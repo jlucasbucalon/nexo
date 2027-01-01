@@ -1,0 +1,16 @@
+# Nexo na Render — servidor Express completo (páginas + API de login/CMS).
+# A Vercel serve só as páginas; aqui roda o backend que confere e-mail/senha.
+# Criar em render.com: New > Blueprint > repositório jlucasbucalon/nexo.
+services:
+  - type: web
+    name: nexo
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
