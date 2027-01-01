@@ -9,6 +9,8 @@
 
 import express from 'express'
 
+import compression from 'compression'
+
 import fs from 'fs'
 
 import path from 'path'
@@ -78,6 +80,25 @@ app.use((req, res, next) => {
 
 app.use(express.json({ limit: '1mb' }))
 
+// --------------------------------------------------
+// COMPRESSION (gzip)
+// --------------------------------------------------
+
+app.use(compression())
+
+// --------------------------------------------------
+// CACHE HEADERS
+// HTML sempre revalida; assets estáticos com cache
+// curto e revalidação (o conteúdo de cliente muda).
+// --------------------------------------------------
+
+app.use((req, res, next) => {
+  if (req.path.endsWith('.html') || req.path === '/') {
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate')
+  }
+  next()
+})
+
 // ==================================================
 // SRC
 // ==================================================
@@ -85,6 +106,9 @@ app.use(express.json({ limit: '1mb' }))
 // --------------------------------------------------
 // PUBLIC SRC
 // --------------------------------------------------
+
+// Arquivos públicos (robots.txt, sitemap.xml, favicon)
+app.use(express.static(path.join(__dirname, 'public'), { index: false }))
 
 app.use(
   '/src',
@@ -590,6 +614,23 @@ app.get('/', (req, res) => {
 // ==================================================
 // SERVER
 // ==================================================
+
+// ==================================================
+// VITE (somente desenvolvimento)
+// ==================================================
+// Em dev, o Vite entra como middleware do Express
+// (HMR + transformação dos módulos). Em produção o
+// servidor entrega os arquivos como sempre entregou;
+// o build do Vite (dist/) é o que a Vercel publica.
+
+if (process.env.NODE_ENV === 'development') {
+  const { createServer: createViteServer } = await import('vite')
+  const vite = await createViteServer({
+    server: { middlewareMode: true },
+    appType: 'custom',
+  })
+  app.use(vite.middlewares)
+}
 
 app.listen(port, '0.0.0.0', () => {
   console.log(

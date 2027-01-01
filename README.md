@@ -1,40 +1,84 @@
-<!-- NEXO - Página de Apresentação -->
+# Nexo
 
-<h1># SPA</h1>
-<br/>
-<br/>
-<p>
-  A <strong>SPA</strong> construída com HTML, CSS e JavaScript puro, focada na criação de uma biblioteca/framework personalizável para aplicações leves. O projeto inclui otimização via pré-renderização, uma build tool simplificada e um servidor próprio com Node.js e Express para implementar um pseudo-SSR.
-</p>
-<br/>
-    <h2>⚠️ Avisos Importantes</h2>
-    <ul>
-      <li>O desenvolvimento do projeto ocorrerá nos meus momentos livres.</li>
-      <li>Eu serei o único responsável pelo design e pela programação.</li>
-      <li>A criação do site está semdo criada com a minha propria biblioteca/framework.</li>
-    </ul>
-    <br />
-    <h2>🛠️ Tecnologias e Ferramentas</h2>
-    <ul>
-      <li>
-        <strong>HTML, CSS, JavaScript</strong> (todas as linguagens utilizadas
-        sem frameworks ou bibliotecas)
-      </li>
-      <li>
-        <strong>VS Code, GitHub</strong> (para codificação, controle de
-        versão)
-      </li>
-       <li>
-        <strong>Estou ultilizando uma Biblioteca SPA com um Framework criados por mim mesmo</strong> (para criação e base do projeto)
-      </li>
-    </ul>
-    <br />
-    <h2>⏳ Futuramente</h2>
-    <ul>
-    <li>Desenvolverei um cms para gerenciar o site.</li>
-    <li>O projeto será automatizado.</li>
-    <li>E sera implementado APIs de escalabilidade e segurança.</li>
-    <li>E terá vinculação com canais de venda, midias e outros serviços.</li>
-    </ul>
-# nexo
-# nexo
+**Sua presença online, do seu jeito.**
+
+O Nexo é uma plataforma de páginas pessoais e comerciais no formato de
+cards: em vez de uma página de links simples ou um site tradicional largo,
+cada pessoa ou empresa cria **o seu Nexo** — uma página centralizada,
+pensada para o celular, com links, conteúdo e identidade visual próprios,
+podendo crescer para abas extras (perfil, conteúdo, loja) conforme a
+necessidade.
+
+Dois tipos de perfil:
+
+- **Comercial / profissional** — para empresas e pequenos negócios.
+- **Pessoa / divulgador de conteúdo** — para criadores e profissionais.
+
+O site do [Bucalonês](https://bucalones.vercel.app) é o exemplo vivo do
+formato: página inicial de links e abas de conteúdo em cards.
+
+## Tecnologias
+
+- HTML, CSS e JavaScript puros, com framework SPA próprio (roteador,
+  componentes, layouts, tema, loading e otimização em `src/modules/`)
+- [Vite](https://vite.dev) como ferramenta de build e desenvolvimento
+  (multi-page, middleware no Express em dev)
+- Node.js + Express como servidor (pseudo-SSR, APIs de autenticação e CMS)
+- Deploy na Vercel a partir do build do Vite (`dist/`)
+
+## Como rodar
+
+Requer Node.js 20 ou mais novo.
+
+```bash
+npm install        # instala as dependências
+npm run dev        # desenvolvimento: Express + Vite (HMR) em http://localhost:3000
+npm run build      # build de produção em dist/
+npm run preview    # pré-visualiza o build em http://localhost:4173
+npm start          # produção: servidor Express (PORT, padrão 3000)
+```
+
+Rotas principais:
+
+| Rota             | O que é                              |
+| ---------------- | ------------------------------------ |
+| `/`              | Página inicial da plataforma         |
+| `/@usuario`      | Página pública de um cliente         |
+| `/user/login`    | Entrar                               |
+| `/user/register` | Criar conta                          |
+| `/user`          | Painel do usuário                    |
+| `/cms`           | CMS / administração                  |
+
+## Estrutura
+
+```
+index.html          Página inicial (landing da plataforma)
+client/             Template público do cliente e páginas de cada @usuario
+app/user/           Aplicação do usuário (login, cadastro, painel)
+app/cms/            Aplicação do CMS
+src/modules/        Framework SPA próprio (router, lib, core, optimize)
+src/components/     Componentes e layouts carregados em runtime
+src/cms/            Lógica do servidor: auth, clientes, links, SEO, rotas
+server.js           Servidor Express (produção e dev com Vite)
+public/             robots.txt, sitemap.xml, favicon
+doc/                Documentação interna da arquitetura
+```
+
+O build do Vite é multi-page (home, client, cms, user). Arquivos que o
+runtime carrega por caminho público (`/@usuario/index.json`, componentes em
+`/src/components/...`) são copiados para o `dist/` mantendo os mesmos
+endereços — ver `vite.config.js`.
+
+## Próximos passos
+
+- Cadastro e painel do cliente completos (perfil comercial e pessoal)
+- Painel de administração (ADM) para supervisionar a plataforma
+- Aba de loja em cards, seguindo o mesmo formato
+- APIs de escalabilidade e segurança; vinculação com canais de venda
+- Unificar observers do runtime e revisar fetches de cache (ver `aviso.txt`)
+
+## Avisos
+
+- O desenvolvimento acontece nos momentos livres do autor, que é o único
+  responsável por design e programação.
+- A plataforma é construída com a biblioteca/framework SPA do próprio autor.

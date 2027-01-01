@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /cms
+Disallow: /user
+Disallow: /app/
+
+Sitemap: https://nexo-snowy-rho.vercel.app/sitemap.xml

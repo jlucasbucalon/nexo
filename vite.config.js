@@ -1,16 +1,50 @@
 import { defineConfig } from 'vite'
-import path from 'path'
-import { fileURLToPath } from 'url'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
+
+// O runtime do Nexo carrega em tempo de execução arquivos que não são
+// imports do bundle: configuração e páginas de cada cliente
+// (/@usuario/index.json, /@usuario/home.html), componentes
+// (/src/components/...) e módulos dinâmicos (/src/modules/...).
+// Este plugin copia esses arquivos para o dist/ mantendo os mesmos
+// caminhos públicos usados pelo servidor Express.
+function copyRuntimeFiles() {
+  return {
+    name: 'nexo-copy-runtime-files',
+    apply: 'build',
+    closeBundle() {
+      const dist = path.resolve(__dirname, 'dist')
+      const copy = (from, to) => {
+        const source = path.resolve(__dirname, from)
+        if (!fs.existsSync(source)) return
+        fs.cpSync(source, path.resolve(dist, to), { recursive: true })
+      }
+
+      const clientDir = path.resolve(__dirname, 'client')
+      for (const entry of fs.readdirSync(clientDir)) {
+        if (entry.startsWith('@')) copy(`client/${entry}`, entry)
+      }
+
+      copy('client/pages', 'client/pages')
+      copy('client/global.css', 'global.css')
+      copy('src/components', 'src/components')
+      copy('src/modules', 'src/modules')
+    },
+  }
+}
 
 export default defineConfig({
   root: __dirname,
   base: '/',
-  publicDir: false,
+  publicDir: 'public',
+  plugins: [copyRuntimeFiles()],
   build: {
     outDir: path.resolve(__dirname, 'dist'),
     emptyOutDir: true,
+    sourcemap: false,
     rollupOptions: {
       input: {
         home: path.resolve(__dirname, 'index.html'),
@@ -18,6 +52,7 @@ export default defineConfig({
         cms: path.resolve(__dirname, 'app/cms/index.html'),
         user: path.resolve(__dirname, 'app/user/index.html'),
       },
+      external: [/^\/src\//],
     },
   },
   server: {

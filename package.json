@@ -1,14 +1,1 @@
-{
-  "name": "ssr-project",
-  "type": "module",
-  "version": "1.0.0",
-  "main": "server.js",
-  "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js"
-  },
-  "dependencies": {
-    "express": "^5.2.1",
-    "multer": "^2.0.2"
-  }
-}
+{"dependencies":{"compression":"^1.8.1","express":"^5.2.1","multer":"^2.0.2"},"description":"Nexo — plataforma de páginas pessoais e comerciais em cards: links, conteúdo e identidade visual em um só lugar.","devDependencies":{"vite":"^7.0.0"},"engines":{"node":">=20"},"main":"server.js","name":"nexo","scripts":{"build":"vite build","dev":"NODE_ENV=development node server.js","preview":"vite preview --port 4173","start":"NODE_ENV=production node server.js"},"type":"module","version":"1.0.0"}
